@@ -143,6 +143,7 @@ function build() {
     postsData.push({
       fileName: htmlFileName,
       title: title,
+      url: postUrl,
       htmlContent: parsedHtml
     });
   });
@@ -194,6 +195,31 @@ function build() {
     fs.cpSync(imagesSrcDir, imagesDistDir, { recursive: true });
     console.log('Copied images/ to dist/images/');
   }
+
+  // 4. sitemap.xml と robots.txt の生成
+  const sitemapUrls = [
+    `${siteBaseUrl}/`,
+    ...postsData.map(post => post.url)
+  ];
+  const sitemapXml = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...sitemapUrls.map(url => `  <url>\n    <loc>${escapeHtmlAttr(url)}</loc>\n  </url>`),
+    '</urlset>',
+    ''
+  ].join('\n');
+  fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf8');
+  console.log('Generated dist/sitemap.xml');
+
+  const robotsTxt = [
+    'User-agent: *',
+    'Allow: /',
+    '',
+    `Sitemap: ${siteBaseUrl}/sitemap.xml`,
+    ''
+  ].join('\n');
+  fs.writeFileSync(path.join(distDir, 'robots.txt'), robotsTxt, 'utf8');
+  console.log('Generated dist/robots.txt');
 
   console.log('Build completed successfully!');
 }
