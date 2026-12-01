@@ -144,7 +144,8 @@ function build() {
       fileName: htmlFileName,
       title: title,
       url: postUrl,
-      htmlContent: parsedHtml
+      htmlContent: parsedHtml,
+      imageInfo: imageInfo
     });
   });
 
@@ -169,6 +170,8 @@ function build() {
 
   // プレースホルダーの置換
   let finalIndexHtml = indexTemplate
+    .replaceAll('<!-- %OG_IMAGE% -->', escapeHtmlAttr(latestPost.imageInfo.url))
+    .replaceAll('<!-- %TWITTER_CARD% -->', escapeHtmlAttr(latestPost.imageInfo.cardType))
     .replace('<!-- %RECENT_DOJO% -->', latestPost.htmlContent)
     .replace('<!-- %DOJO_ARCHIVES% -->', archiveListHtml);
 
