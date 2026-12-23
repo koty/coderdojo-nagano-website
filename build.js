@@ -126,7 +126,7 @@ function build() {
     // OGPメタデータの抽出
     const description = extractDescription(mdContent);
     const imageInfo = extractImage(mdContent);
-    const postUrl = `${siteBaseUrl}/posts/${htmlFileName}`;
+    const postUrl = `${siteBaseUrl}/posts/${baseName}`;
 
     // 個別ポストHTMLの作成
     let postHtml = postTemplate
@@ -141,7 +141,7 @@ function build() {
     console.log(`Generated individual post: posts/${htmlFileName}`);
 
     postsData.push({
-      fileName: htmlFileName,
+      slug: baseName,
       title: title,
       url: postUrl,
       htmlContent: parsedHtml,
@@ -162,7 +162,7 @@ function build() {
 
   if (archivePosts.length > 0) {
     archiveListHtml = archivePosts.map(post => {
-      return `<li><a href="./posts/${post.fileName}">${post.title}</a></li>`;
+      return `<li><a href="./posts/${post.slug}">${post.title}</a></li>`;
     }).join('\n');
   } else {
     archiveListHtml = '<li>過去の活動記録はありません。</li>';
